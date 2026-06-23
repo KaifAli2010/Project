@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime Hub | Latest & Popular Anime</title>
+  <meta name="description" content="Discover the latest anime, trending series, and curated recommendations on a polished anime website.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    :root {
+      --bg: #090519;
+      --surface: rgba(15, 14, 39, 0.92);
+      --surface-soft: rgba(255, 255, 255, 0.08);
+      --text: #f8f7ff;
+      --muted: #b5b1e3;
+      --accent: #6dd5fa;
+      --accent-strong: #4c7cff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, rgba(131, 58, 180, 0.3), transparent 28%),
+                  linear-gradient(180deg, #10062c 0%, #06030f 100%);
+      background-attachment: fixed;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url('images/demon logo.avif') center / cover no-repeat;
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 7, 20, 0.96);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .site-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .site-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .site-logo img {
+      width: 170px;
+      max-width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 20px auto 10px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      box-shadow: 0 40px 120px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 3, 22, 0.15), rgba(6, 3, 22, 0.8) 65%);
+      pointer-events: none;
+    }
+
+    .hero-banner img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-copy {
+      position: absolute;
+      left: 32px;
+      bottom: 32px;
+      color: white;
+      max-width: 520px;
+      backdrop-filter: blur(18px);
+      background: rgba(3, 2, 18, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn-primary, .btn-secondary {
+      border: none;
+      border-radius: 999px;
+      padding: 0.95rem 1.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #090519;
+      box-shadow: 0 14px 30px rgba(109, 213, 250, 0.2);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(109, 213, 250, 0.25);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill-list span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      font-weight: 600;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.4rem, 4vw, 3.5rem);
+      letter-spacing: -0.05em;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .search-panel {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 14px 18px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03), 0 8px 24px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: rgba(109, 213, 250, 0.35);
+      box-shadow: inset 0 0 0 1px rgba(109, 213, 250, 0.1), 0 8px 24px rgba(109, 213, 250, 0.1);
+      background: rgba(15, 14, 39, 0.98);
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      padding: 10px 12px;
+    }
+
+    .search-box input::placeholder {
+      color: rgba(255, 255, 255, 0.52);
+    }
+
+    .search-box button {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .section-header {
+      max-width: 1200px;
+      margin: 40px auto 16px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-header a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .language-selector {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .language-selector select {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 14px;
+      min-width: 130px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .language-selector select:hover,
+    .language-selector select:focus {
+      border-color: rgba(109, 213, 250, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+
+    .genre-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      justify-content: center;
+    }
+
+    .genre-filter button {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .genre-filter button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(109, 213, 250, 0.35);
+      background: rgba(109, 213, 250, 0.08);
+      box-shadow: 0 8px 16px rgba(109, 213, 250, 0.08);
+    }
+
+    .genre-filter button.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #090519;
+      border-color: transparent;
+      box-shadow: 0 8px 24px rgba(109, 213, 250, 0.25);
+    }
+
+    .most-watched-section {
+      margin-top: 20px;
+      position: relative;
+    }
+
+    .slider-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .card-row {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-snap-type: x mandatory;
+      margin: 0;
+      scroll-behavior: smooth;
+      flex: 1;
+      scroll-padding: 0;
+    }
+
+    .card-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slider-nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .slider-nav button {
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--accent);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .slider-nav button:hover {
+      background: rgba(109, 213, 250, 0.15);
+      border-color: rgba(109, 213, 250, 0.35);
+      transform: scale(1.05);
+    }
+
+    .slider-nav-btn {
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--accent);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .slider-nav-btn:hover {
+      background: rgba(109, 213, 250, 0.15);
+      border-color: rgba(109, 213, 250, 0.35);
+      transform: scale(1.05);
+    }
+
+    .anime-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      background: rgba(11, 9, 31, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.23);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .anime-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(109, 213, 250, 0.35);
+      box-shadow: 0 40px 100px rgba(109, 213, 250, 0.2);
+    }
+
+    .anime-card:hover .anime-details-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .anime-details-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(6, 3, 22, 0.95), rgba(20, 10, 45, 0.98));
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      color: var(--text);
+      z-index: 10;
+    }
+
+    .detail-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .detail-description {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.75);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .detail-badge {
+      background: rgba(109, 213, 250, 0.2);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      border: 1px solid rgba(109, 213, 250, 0.3);
+    }
+
+    .detail-genre {
+      background: rgba(76, 124, 255, 0.15);
+      color: rgba(150, 150, 255, 0.95);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      border: 1px solid rgba(76, 124, 255, 0.25);
+    }
+
+    .detail-rating {
+      background: rgba(255, 215, 0, 0.12);
+      color: #ffd700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      border: 1px solid rgba(255, 215, 0, 0.25);
+    }
+
+    .anime-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .anime-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .anime-info {
+      padding: 16px;
+      display: grid;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .anime-title {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.3;
+      color: var(--text);
+      text-transform: capitalize;
+    }
+
+    .anime-date {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: linear-gradient(135deg, rgba(109, 213, 250, 0.3), rgba(76, 124, 255, 0.35));
+      color: #fff;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-weight: 700;
+      z-index: 5;
+    }
+
+    .search-message {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px 16px;
+      color: #f6b93b;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    footer {
+      margin: 60px auto 24px;
+      max-width: 1200px;
+      padding: 40px 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 860px) {
+      .site-header {
+        justify-content: center;
+      }
+
+      nav ul {
+        justify-content: center;
+      }
+
+      .hero-copy {
+        left: 18px;
+        right: 18px;
+        bottom: 18px;
+        padding: 20px;
+      }
+
+      .slider-container {
+        gap: 12px;
+      }
+
+      .slider-nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site-header {
+        padding: 14px 16px;
+      }
+
+      .search-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-box input {
+        padding: 14px 16px;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .slider-nav-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(1.8rem, 5vw, 2.5rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="site-header">
+      <div class="site-logo">
+        <img src="images/navbar.PNG" alt="Anime Hub logo">
+      </div>
+      <nav>
+        <ul>
+          <li><a id="navLatest" href="#latest">Latest</a></li>
+          <li><a id="navPopular" href="#popular">Popular</a></li>
+          <li><a id="navRandom" href="#random">Curated</a></li>
+          <li><a id="navAbout" href="#footer">About</a></li>
+        </ul>
+      </nav>
+      <div class="top-controls">
+        <div class="language-selector">
+          <label for="languageSelect" id="languageLabel">Language</label>
+          <select id="languageSelect" aria-label="Select preferred language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="jp">日本語</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-banner">
+        <img src="images/demon poster.jpg" alt="Anime hero banner">
+        <div class="hero-copy">
+          <h1 id="heroTitle">Discover Your Next Favorite Anime</h1>
+          <p id="heroSubtitle">Explore the latest drops, trending series, and curated picks from your favorite anime worlds.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" type="button" id="btnSearch" onclick="document.getElementById('searchInput').focus();">Search Anime</button>
+            <button class="btn-secondary" type="button" id="btnPopular" onclick="window.location.hash = '#popular';">Popular Picks</button>
+          </div>
+          <div class="pill-list" aria-label="Popular genres">
+            <span>Action</span>
+            <span>Fantasy</span>
+            <span>Romance</span>
+            <span>Adventure</span>
+         
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-panel">
+      <div class="search-box">
+        <button type="button" onclick="document.getElementById('searchInput').focus();"><i class="fas fa-search"></i></button>
+        <input id="searchInput" type="search" placeholder="Search anime by title or year..." aria-label="Search anime">
+      </div>
+      <div class="genre-filter" aria-label="Filter by genre">
+        <button type="button" class="genre-button active" data-genre="All">All</button>
+        <button type="button" class="genre-button" data-genre="Action">Action</button>
+        <button type="button" class="genre-button" data-genre="Adventure">Adventure</button>
+        <button type="button" class="genre-button" data-genre="Fantasy">Fantasy</button>
+        <button type="button" class="genre-button" data-genre="Drama">Drama</button>
+        <button type="button" class="genre-button" data-genre="Supernatural">Supernatural</button>
+        <button type="button" class="genre-button" data-genre="Movie">Movie</button>
+      </div>
+      <div id="searchMessage" class="search-message" role="status"></div>
+    </section>
+
+    <section id="latest" class="anime-section">
+      <div class="section-header">
+        <h2 id="latestHeading">Latest Anime Series</h2>
+        <a href="#popular"><span>View more</span><i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="anime-grid">
+        <article class="anime-card">
+          <span class="status-badge">New</span>
+          <img src="images/ds.PNG" alt="Dr. Stone">
+          <div class="anime-info">
+            <p class="anime-title">dr. stone</p>
+            <p class="anime-date">Apr. 13, 2026</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Latest</span>
+          <img src="images/classroom_of_the_elite.webp" alt="Classroom of the Elite">
+          <div class="anime-info">
+            <p class="anime-title">classroom of the elite</p>
+            <p class="anime-date">Apr. 01, 2026</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Hot</span>
+          <img src="images/re zero.PNG" alt="Re:ZERO">
+          <div class="anime-info">
+            <p class="anime-title">Re:ZERO -Starting Life in Another World-</p>
+            <p class="anime-date">Apr. 12, 2026</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Season 3</span>
+          <img src="images/juju.jpg" alt="Jujutsu Kaisen Season 3">
+          <div class="anime-info">
+            <p class="anime-title">Jujutsu Kaisen Season 3</p>
+            <p class="anime-date">Jan. 08, 2026</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Trending</span>
+          <img src="images/wws.PNG" alt="Wistoria: Wand and Sword">
+          <div class="anime-info">
+            <p class="anime-title">Wistoria: Wand and Sword</p>
+            <p class="anime-date">Mar. 11, 2026</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Popular</span>
+          <img src="images/wwh.PNG" alt="Witch Hat Atelier">
+          <div class="anime-info">
+            <p class="anime-title">Witch Hat Atelier</p>
+            <p class="anime-date">Jan. 11, 2026</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="popular" class="anime-section">
+      <div class="section-header">
+        <h2 id="popularHeading">Popular Anime Series</h2>
+        <a href="#random"><span>View more</span><i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="anime-grid">
+        <article class="anime-card">
+          <span class="status-badge">Classic</span>
+          <img src="https://upload.wikimedia.org/wikipedia/en/9/94/NarutoCoverTankobon1.jpg" alt="Naruto">
+          <div class="anime-info">
+            <p class="anime-title">Naruto</p>
+            <p class="anime-date">Oct. 03, 2002</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Epic</span>
+          <img src="images/aot.PNG" alt="Attack on Titan">
+          <div class="anime-info">
+            <p class="anime-title">Attack on Titan</p>
+            <p class="anime-date">Apr. 07, 2013</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Action</span>
+          <img src="images/DBS2.jpg" alt="Dragon Ball Super">
+          <div class="anime-info">
+            <p class="anime-title">Dragon Ball Super</p>
+            <p class="anime-date">Oct. 05, 2015</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">2020</span>
+          <img src="images/jk.PNG" alt="Jujutsu Kaisen">
+          <div class="anime-info">
+            <p class="anime-title">Jujutsu Kaisen</p>
+            <p class="anime-date">Oct. 03, 2020</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Streaming</span>
+          <img src="images/bss.PNG" alt="Blue Eye Samurai">
+          <div class="anime-info">
+            <p class="anime-title">Blue Eye Samurai</p>
+            <p class="anime-date">Jun. 11, 2023</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Legend</span>
+          <img src="images/DB1.jpg" alt="Dragon Ball">
+          <div class="anime-info">
+            <p class="anime-title">Dragon Ball</p>
+            <p class="anime-date">Apr. 08, 1988</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="most-watched" class="anime-section most-watched-section">
+      <div class="section-header">
+        <h2 id="mostWatchedHeading">Most Watched</h2>
+        <a href="#latest"><span>Explore all</span><i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="slider-container">
+        <button class="slider-nav-btn" id="sliderPrev" aria-label="Previous anime" type="button"><i class="fas fa-chevron-left"></i></button>
+        <div class="card-row" id="mostWatchedSlider">
+        <article class="anime-card most-watched-card">
+          <span class="status-badge">Top</span>
+          <img src="https://upload.wikimedia.org/wikipedia/en/9/94/NarutoCoverTankobon1.jpg" alt="Naruto">
+          <div class="anime-info">
+            <p class="anime-title">Naruto</p>
+            <p class="anime-date">Oct. 03, 2002</p>
+          </div>
+        </article>
+        <article class="anime-card most-watched-card">
+          <span class="status-badge">Ranked</span>
+          <img src="images/aot.PNG" alt="Attack on Titan">
+          <div class="anime-info">
+            <p class="anime-title">Attack on Titan</p>
+            <p class="anime-date">Apr. 07, 2013</p>
+          </div>
+        </article>
+        <article class="anime-card most-watched-card">
+          <span class="status-badge">Fan Favorite</span>
+          <img src="images/DBS2.jpg" alt="Dragon Ball Super">
+          <div class="anime-info">
+            <p class="anime-title">Dragon Ball Super</p>
+            <p class="anime-date">Oct. 05, 2015</p>
+          </div>
+        </article>
+        <article class="anime-card most-watched-card">
+          <span class="status-badge">Popular</span>
+          <img src="images/jk.PNG" alt="Jujutsu Kaisen">
+          <div class="anime-info">
+            <p class="anime-title">Jujutsu Kaisen</p>
+            <p class="anime-date">Oct. 03, 2020</p>
+          </div>
+        </article>
+        <article class="anime-card most-watched-card">
+          <span class="status-badge">Must Watch</span>
+          <img src="images/one punch man.PNG" alt="One Punch Man">
+          <div class="anime-info">
+            <p class="anime-title">One Punch Man</p>
+            <p class="anime-date">Oct. 05, 2015</p>
+          </div>
+        </article>
+        <article class="anime-card most-watched-card">
+          <span class="status-badge">Trending</span>
+          <img src="images/ds.PNG" alt="Dr. Stone">
+          <div class="anime-info">
+            <p class="anime-title">Dr. Stone</p>
+            <p class="anime-date">Apr. 13, 2026</p>
+          </div>
+        </article>
+        </div>
+        <button class="slider-nav-btn" id="sliderNext" aria-label="Next anime" type="button"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <section id="random" class="anime-section">
+      <div class="section-header">
+        <h2 id="randomHeading">Curated Picks</h2>
+        <a href="#footer"><span>See more</span><i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="anime-grid">
+        <article class="anime-card">
+          <span class="status-badge">Drama</span>
+          <img src="images/vs.PNG" alt="Vinland Saga">
+          <div class="anime-info">
+            <p class="anime-title">Vinland Saga</p>
+            <p class="anime-date">Dec. 15, 2019</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Movie</span>
+          <img src="images/DBZ2.jpg" alt="Dragon Ball Z Battle Of Gods">
+          <div class="anime-info">
+            <p class="anime-title">Dragon Ball Z Battle Of Gods</p>
+            <p class="anime-date">Dec. 17, 2013</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Hero</span>
+          <img src="images/one punch man.PNG" alt="One Punch Man">
+          <div class="anime-info">
+            <p class="anime-title">One Punch Man</p>
+            <p class="anime-date">Oct. 05, 2015</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Battle</span>
+          <img src="images/DBS1.webp" alt="Dragon Ball Super Broly">
+          <div class="anime-info">
+            <p class="anime-title">Dragon Ball Super Broly</p>
+            <p class="anime-date">Oct. 23, 2018</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Cyber</span>
+          <img src="images/cee.PNG" alt="Cyberpunk: Edgerunners">
+          <div class="anime-info">
+            <p class="anime-title">Cyberpunk: Edgerunners</p>
+            <p class="anime-date">Mar. 13, 2022</p>
+          </div>
+        </article>
+        <article class="anime-card">
+          <span class="status-badge">Psychological</span>
+          <img src="images/dcc.PNG" alt="Devilman Crybaby">
+          <div class="anime-info">
+            <p class="anime-title">Devilman Crybaby</p>
+            <p class="anime-date">Nov. 08, 2018</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <p id="footerText">Anime Hub • Built for anime fans. Browse top series, explore fresh releases, and keep your watchlist ready.</p>
+  </footer>
+
+  <script>
+    // Anime Details Database
+    const animeDatabase = {
+      'dr. stone': {
+        description: 'A brilliant high school student wakes up to find that all of humanity has been turned to stone.',
+        rating: 8.5,
+        episodes: 13,
+        genres: 'Adventure, Sci-Fi'
+      },
+      'classroom of the elite': {
+        description: 'A new student at an elite school uncovers the hidden truth behind its merit-based system.',
+        rating: 8.2,
+        episodes: 12,
+        genres: 'Drama, School'
+      },
+      're:zero -starting life in another world-': {
+        description: 'A high school boy is transported to another world and discovers he can rewind time when he dies.',
+        rating: 8.7,
+        episodes: 25,
+        genres: 'Fantasy, Drama, Supernatural'
+      },
+      'jujutsu kaisen season 3': {
+        description: 'A high schooler joins a secret organization of jujutsu sorcerers to fight cursed spirits.',
+        rating: 8.9,
+        episodes: 25,
+        genres: 'Action, Supernatural'
+      },
+      'wistoria: wand and sword': {
+        description: 'A young man without magic attends the world\'s most prestigious magic academy.',
+        rating: 7.8,
+        episodes: 12,
+        genres: 'Fantasy, Adventure'
+      },
+      'witch hat atelier': {
+        description: 'A girl discovers she has a talent for magic after encountering a talented witch.',
+        rating: 8.3,
+        episodes: 12,
+        genres: 'Fantasy, Adventure'
+      },
+      'naruto': {
+        description: 'Follow Naruto as he strives to become the strongest ninja and leader of his village.',
+        rating: 8.4,
+        episodes: 220,
+        genres: 'Action, Adventure'
+      },
+      'attack on titan': {
+        description: 'Humanity fights for survival against massive humanoid creatures called Titans.',
+        rating: 9.1,
+        episodes: 75,
+        genres: 'Action, Drama'
+      },
+      'dragon ball super': {
+        description: 'Goku and friends face new powerful threats in interdimensional tournaments.',
+        rating: 7.9,
+        episodes: 131,
+        genres: 'Action, Adventure'
+      },
+      'jujutsu kaisen': {
+        description: 'A high schooler joins a secret organization of jujutsu sorcerers to fight cursed spirits.',
+        rating: 8.8,
+        episodes: 24,
+        genres: 'Action, Supernatural'
+      },
+      'blue eye samurai': {
+        description: 'A mixed-race swordmaster seeks revenge on those who wronged her in Edo Japan.',
+        rating: 8.7,
+        episodes: 10,
+        genres: 'Action, Historical'
+      },
+      'dragon ball': {
+        description: 'The legendary beginning of the martial arts adventure with Goku\'s early journey.',
+        rating: 8.0,
+        episodes: 153,
+        genres: 'Action, Adventure'
+      },
+      'vinland saga': {
+        description: 'A viking warrior seeks revenge against the man who killed his father.',
+        rating: 8.9,
+        episodes: 24,
+        genres: 'Drama, Adventure'
+      },
+      'dragon ball z battle of gods': {
+        description: 'Gods of destruction awaken and threaten the universe in this epic film.',
+        rating: 7.7,
+        episodes: 1,
+        genres: 'Action, Movie'
+      },
+      'one punch man': {
+        description: 'A superhero who can defeat any opponent with a single punch seeks a worthy challenge.',
+        rating: 8.7,
+        episodes: 24,
+        genres: 'Action, Comedy'
+      },
+      'dragon ball super broly': {
+        description: 'Goku and Vegeta face Broly, a legendary warrior with immense power.',
+        rating: 7.8,
+        episodes: 1,
+        genres: 'Action, Movie'
+      },
+      'cyberpunk: edgerunners': {
+        description: 'A street kid and a netrunner struggle to survive in a dystopian cyberpunk world.',
+        rating: 8.5,
+        episodes: 10,
+        genres: 'Action, Cyberpunk'
+      },
+      'devilman crybaby': {
+        description: 'A teenager merges with a demon to fight against an apocalyptic demon invasion.',
+        rating: 8.2,
+        episodes: 10,
+        genres: 'Horror, Supernatural'
+      }
+    };
+
+    // Slider Navigation
+    function initSlider() {
+      const slider = document.getElementById('mostWatchedSlider');
+      const prevBtn = document.getElementById('sliderPrev');
+      const nextBtn = document.getElementById('sliderNext');
+
+      if (!slider || !prevBtn || !nextBtn) return;
+
+      const cardWidth = 260;
+      const gap = 18;
+      const scrollAmount = cardWidth + gap;
+
+      prevBtn.addEventListener('click', () => {
+        slider.scrollBy({
+          left: -scrollAmount * 2,
+          behavior: 'smooth'
+        });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        slider.scrollBy({
+          left: scrollAmount * 2,
+          behavior: 'smooth'
+        });
+      });
+    }
+
+    // Update card details overlay
+    function updateCardDetails() {
+      document.querySelectorAll('.anime-card').forEach(card => {
+        const titleElement = card.querySelector('.anime-title');
+        if (!titleElement) return;
+
+        const title = titleElement.textContent.toLowerCase().trim();
+        const details = animeDatabase[title];
+
+        if (!details) return;
+
+        // Check if overlay already exists
+        let overlay = card.querySelector('.anime-details-overlay');
+        if (!overlay) {
+          overlay = document.createElement('div');
+          overlay.className = 'anime-details-overlay';
+          card.appendChild(overlay);
+        }
+
+        overlay.innerHTML = `
+          <h3 class="detail-title">${titleElement.textContent}</h3>
+          <p class="detail-description">${details.description}</p>
+          <div class="detail-meta">
+            <span class="detail-rating">⭐ ${details.rating}</span>
+            <span class="detail-badge">${details.episodes} EP</span>
+            <span class="detail-genre">${details.genres}</span>
+          </div>
+        `;
+      });
+    }
+
+    const translations = {
+      en: {
+        languageLabel: 'Language',
+        navLatest: 'Latest',
+        navPopular: 'Popular',
+        navRandom: 'Curated',
+        navAbout: 'About',
+        heroTitle: 'Discover Your Next Favorite Anime',
+        heroSubtitle: 'Explore the latest drops, trending series, and curated picks from your favorite anime worlds.',
+        btnSearch: 'Search Anime',
+        btnPopular: 'Popular Picks',
+        searchPlaceholder: 'Search anime by title or year...',
+        latestHeading: 'Latest Anime Series',
+        popularHeading: 'Popular Anime Series',
+        randomHeading: 'Curated Picks',
+        mostWatchedHeading: 'Most Watched',
+        footerText: 'Anime Hub • Built for anime fans. Browse top series, explore fresh releases, and keep your watchlist ready.',
+        notFound: 'No anime found. Try another title or keyword.'
+      },
+      es: {
+        languageLabel: 'Idioma',
+        navLatest: 'Novedades',
+        navPopular: 'Populares',
+        navRandom: 'Seleccionados',
+        navAbout: 'Acerca',
+        heroTitle: 'Descubre tu próximo anime favorito',
+        heroSubtitle: 'Explora los lanzamientos recientes, series de moda y recomendaciones seleccionadas.',
+        btnSearch: 'Buscar Anime',
+        btnPopular: 'Selecciones Populares',
+        searchPlaceholder: 'Buscar anime por título o año...',
+        latestHeading: 'Series más recientes',
+        popularHeading: 'Series populares',
+        randomHeading: 'Selecciones destacadas',
+        mostWatchedHeading: 'Más vistos',
+        footerText: 'Anime Hub • Diseñado para fans del anime. Explora series principales y mantén tu lista lista.',
+        notFound: 'No se encontró anime. Prueba otro título o palabra clave.'
+      },
+      jp: {
+        languageLabel: '言語',
+        navLatest: '最新',
+        navPopular: '人気',
+        navRandom: 'おすすめ',
+        navAbout: '概要',
+        heroTitle: '次のお気に入りアニメを見つけよう',
+        heroSubtitle: '最新作品、人気シリーズ、厳選ピックをチェックしよう。',
+        btnSearch: 'アニメを検索',
+        btnPopular: '人気作品',
+        searchPlaceholder: 'タイトルや年でアニメを検索...',
+        latestHeading: '最新アニメシリーズ',
+        popularHeading: '人気アニメシリーズ',
+        randomHeading: '厳選ピック',
+        mostWatchedHeading: 'もっとも視聴された作品',
+        footerText: 'Anime Hub • アニメファンのために作られたサイト。注目のシリーズをチェックしよう。',
+        notFound: '該当するアニメが見つかりませんでした。別のキーワードを試してください。'
+      }
+    };
+
+    const genres = document.querySelectorAll('.genre-button');
+    const searchInput = document.getElementById('searchInput');
+    const searchMessage = document.getElementById('searchMessage');
+    const languageSelect = document.getElementById('languageSelect');
+
+    const genreMap = {
+      'dr. stone': 'Adventure|Sci-Fi',
+      'classroom of the elite': 'Drama|School',
+      're:zero -starting life in another world-': 'Fantasy|Drama|Supernatural',
+      'jujutsu kaisen season 3': 'Action|Supernatural',
+      'wistoria: wand and sword': 'Fantasy|Adventure',
+      'witch hat atelier': 'Fantasy|Adventure',
+      'naruto': 'Action|Adventure',
+      'attack on titan': 'Action|Drama',
+      'dragon ball super': 'Action|Adventure',
+      'jujutsu kaisen': 'Action|Supernatural',
+      'blue eye samurai': 'Action|Historical',
+      'dragon ball': 'Action|Adventure',
+      'vinland saga': 'Drama|Adventure',
+      'dragon ball z battle of gods': 'Action|Movie',
+      'one punch man': 'Action|Comedy',
+      'dragon ball super broly': 'Action|Movie',
+      'cyberpunk: edgerunners': 'Action|Cyberpunk',
+      'devilman crybaby': 'Horror|Supernatural'
+    };
+
+    function setCardGenres() {
+      document.querySelectorAll('.anime-card').forEach(card => {
+        const title = card.querySelector('.anime-title')?.textContent.toLowerCase().trim();
+        if (title) {
+          card.dataset.genre = genreMap[title] || 'General';
+        }
+      });
+    }
+
+    function updateLanguage(language) {
+      const copy = translations[language] || translations.en;
+      document.documentElement.lang = language === 'jp' ? 'ja' : language;
+      document.getElementById('languageLabel').textContent = copy.languageLabel;
+      document.getElementById('navLatest').textContent = copy.navLatest;
+      document.getElementById('navPopular').textContent = copy.navPopular;
+      document.getElementById('navRandom').textContent = copy.navRandom;
+      document.getElementById('navAbout').textContent = copy.navAbout;
+      document.getElementById('heroTitle').textContent = copy.heroTitle;
+      document.getElementById('heroSubtitle').textContent = copy.heroSubtitle;
+      document.getElementById('btnSearch').textContent = copy.btnSearch;
+      document.getElementById('btnPopular').textContent = copy.btnPopular;
+      document.getElementById('searchInput').placeholder = copy.searchPlaceholder;
+      document.getElementById('latestHeading').textContent = copy.latestHeading;
+      document.getElementById('popularHeading').textContent = copy.popularHeading;
+      document.getElementById('randomHeading').textContent = copy.randomHeading;
+      document.getElementById('mostWatchedHeading').textContent = copy.mostWatchedHeading;
+      document.getElementById('footerText').textContent = copy.footerText;
+      if (searchMessage.textContent === translations.en.notFound || searchMessage.textContent === translations.es.notFound || searchMessage.textContent === translations.jp.notFound) {
+        searchMessage.textContent = copy.notFound;
+      }
+      localStorage.setItem('preferredAnimeLanguage', language);
+    }
+
+    function getActiveGenre() {
+      return document.querySelector('.genre-button.active')?.dataset.genre || 'All';
+    }
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      const activeGenre = getActiveGenre().toLowerCase();
+      let visibleCount = 0;
+
+      document.querySelectorAll('.anime-card').forEach(card => {
+        const title = card.querySelector('.anime-title')?.textContent.toLowerCase() || '';
+        const date = card.querySelector('.anime-date')?.textContent.toLowerCase() || '';
+        const genreText = (card.dataset.genre || '').toLowerCase();
+        const matchesSearch = query === '' || title.includes(query) || date.includes(query);
+        const matchesGenre = activeGenre === 'all' || genreText.includes(activeGenre);
+        const visible = matchesSearch && matchesGenre;
+
+        card.style.display = visible ? '' : 'none';
+        if (visible) visibleCount++;
+      });
+
+      if (visibleCount === 0) {
+        searchMessage.textContent = translations[languageSelect.value || 'en'].notFound;
+        searchMessage.style.display = 'block';
+      } else {
+        searchMessage.style.display = 'none';
+      }
+    }
+
+    function activateGenreButton(clickedButton) {
+      genres.forEach(button => button.classList.remove('active'));
+      clickedButton.classList.add('active');
+      applyFilters();
+    }
+
+    document.querySelectorAll('.genre-button').forEach(button => {
+      button.addEventListener('click', () => activateGenreButton(button));
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+    languageSelect.addEventListener('change', event => updateLanguage(event.target.value));
+
+    function initializeSite() {
+      setCardGenres();
+      updateCardDetails();
+      initSlider();
+      const savedLanguage = localStorage.getItem('preferredAnimeLanguage') || 'en';
+      languageSelect.value = savedLanguage;
+      updateLanguage(savedLanguage);
+      applyFilters();
+    }
+
+    initializeSite();
+  </script>
+</body>
+</html>
